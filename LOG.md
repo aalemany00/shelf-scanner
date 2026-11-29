@@ -2,6 +2,8 @@
 
 ## 2026-10-16
 
+**Summary:** Scoped Shelf Scanner — a 5-category barcode/lookup PWA synced via Firebase, built in layers starting with the core scan-to-save loop.
+
 **Planned:** Artifact 2, "Shelf Scanner" — scan a barcode on a phone, look up
 the item automatically, and file it into a category (games, figures, comics,
 movies, manga) on a personal collection site, synced between phone and
@@ -30,6 +32,8 @@ comics/manga, PWA install/offline behavior, the visual shelf and comic-box UI
 
 ## 2026-10-17
 
+**Summary:** Built the core scan/lookup/save loop, then found UPCitemdb's free tier was a shared rate-limited trial and switched to per-category title search (OMDb, RAWG) instead.
+
 **Built:** repo scaffold (PWA shell, manifest, service worker), the scan →
 confirm → save → grid loop, manual entry, and a Cloudflare Worker
 (`worker/`) that proxies the UPC lookup.
@@ -54,6 +58,8 @@ wired up.
 visual polish.
 
 ## 2026-10-17 (scanner rework)
+
+**Summary:** Replaced live barcode-video scanning with photo-capture-and-decode after an unfixable iOS Safari WebKit bug, then fixed a real scan failure by adding a zoom hint.
 
 **Where the plan broke:** deployed to GitHub Pages and tested on Adrian's
 actual iPhone — the camera opened and showed a live preview, but it never
@@ -83,6 +89,8 @@ tribal knowledge.
 
 ## 2026-10-17 (later)
 
+**Summary:** Wired up OMDb/RAWG lookups and Firebase sync, deliberately using one shared (not per-user) Firestore collection for this single-user app.
+
 **Built:** got OMDb and RAWG keys, set as Worker secrets — movie/game title
 search is fully live. Set up Firebase (Firestore + Anonymous auth) for
 phone-laptop sync, with a `sync.js` module that mirrors `state.items`
@@ -101,6 +109,8 @@ boundary, not an accident. Firestore rules (deployed via `firebase deploy
 document shape, replacing the default wide-open 30-day test mode.
 
 ## 2026-10-17 (comic/manga lookup)
+
+**Summary:** Added ComicVine/Jikan title search, wrapped every API call in a timeout/error handler, and fixed ComicVine's issue-number search matching the wrong issues.
 
 **Built:** ComicVine title search for comics, Jikan (MyAnimeList) title
 search for manga, both proxied through the Worker (neither sends CORS
@@ -140,6 +150,8 @@ back.
 
 ## 2026-10-17 (comic browsing + dead-end fix)
 
+**Summary:** Fixed a dead-end manga search and made bare series searches return distinct eras/volumes instead of one flat dump of issues.
+
 **Where the plan broke:** two reports from real use. (1) Searching a bare
 series name like "Green Lantern" or "Batman" returned ~10 near-duplicate
 issues, almost all from whichever single volume happens to dominate
@@ -161,6 +173,8 @@ search was a dead end.
   hatch to plain manual entry, pre-filled with whatever was typed.
 
 ## 2026-10-17 (Layer 2 pulled forward: League of Comic Geeks tour)
+
+**Summary:** Pulled Layer 2 forward early — merged manga into Comics, added Have/Want/Read status, and grouped the comics grid by series.
 
 **Planned:** Adrian looked at League of Comic Geeks (an established comic
 collection tracker) and asked to adopt several of its ideas before the
@@ -211,6 +225,8 @@ through the Worker.
 
 ## 2026-10-17 (visual theme)
 
+**Summary:** Replaced the dark/neon look with a retro Japanese Famicom box-art theme, chosen from mockups.
+
 **Planned:** Adrian wanted the dark/neon look replaced. Previewed several
 directions as design-canvas mockups before touching real CSS (same
 "preview before committing" habit as Project World): a comic-pop palette, an
@@ -233,6 +249,8 @@ the manifest's theme colors and the favicon to match. Verified the real app
 chips, comic grid with cartridge tiles) end to end against the mockup.
 
 ## 2026-10-17 (convenience pass, 300+ comics)
+
+**Summary:** Added Have/Want/Read shelves and a search box for the 300+ comic collection, and fixed two real ComicVine ordering bugs.
 
 **Planned:** with a 300+ comic collection, Adrian needs to quickly check
 "do I already have this?" rather than scroll a wall of items. Also: the
@@ -258,6 +276,8 @@ picked era showed in a seemingly random order.
 
 ## 2026-10-18 (ISBN search for manga/comics)
 
+**Summary:** Added ISBN search for Comics & Manga, switching to Open Library after Google Books' free quota turned out to be globally exhausted.
+
 **Planned:** Adrian noticed manga/graphic-novel volumes carry a real
 ISBN-13 barcode on the back cover (separate from the UPC path comics
 already skip) and asked for a way to search by that number directly.
@@ -276,6 +296,8 @@ cover art, and year, added it to the collection, and confirmed it showed
 up correctly on the Have It shelf before removing the test entry.
 
 ## 2026-10-18 (split Books & Manga out of Comics)
+
+**Summary:** Split manga out of Comics into a new Books & Manga category with scan/manual/ISBN support, and found a pre-existing Firestore sync bug.
 
 **Planned:** Adrian realized he also has a plain book collection, and
 asked to split manga out of Comics into a new Books section combined with
@@ -310,6 +332,8 @@ regular books — searchable by scan, manual entry, or ISBN.
   Books & Manga.
 
 ## 2026-10-18 (fixed the add-item sync bug)
+
+**Summary:** Fixed the sync bug — added pending-write protection, then found the real cause was Firestore security rules rejecting the new "book" category outright.
 
 **Planned:** Adrian asked to fix the sync bug found above.
 
@@ -346,6 +370,8 @@ second.
 
 ## 2026-10-18 (duplicate warning + editing an existing item)
 
+**Summary:** Added a duplicate-item warning and an Edit button so an existing item's details can be fixed in place.
+
 **Planned:** two convenience features, picked from a short list of
 suggestions: a warning before adding something already in the
 collection (relevant now that it's 300+ comics, easy to double-scan),
@@ -376,6 +402,8 @@ previously the only options were Remove, Move, or toggling status.
   entry afterward.
 
 ## 2026-10-18 (visual bookshelf for Books & Manga)
+
+**Summary:** Built a real drag-and-drop packed bookshelf for Books & Manga from mockups, then enlarged the covers and fixed row spacing after real use.
 
 **Planned:** the first real Layer 2 piece — moving Books & Manga off the
 grid everything else uses and onto something that actually looks like a
@@ -432,6 +460,8 @@ Added a 14px gap above every row after the first in a section.
 
 ## 2026-10-19 (sort the Books & Manga shelf)
 
+**Summary:** Added sortable shelf order (alphabetical, date added, author, each reversible) alongside the existing drag order.
+
 **Planned:** Adrian wanted multiple ways to order each shelf — alphabetical,
 date added, by author — each flippable top-to-bottom or bottom-to-top, on
 top of the drag-and-drop order already there.
@@ -460,6 +490,8 @@ top of the drag-and-drop order already there.
   the real shelf was untouched.
 
 ## 2026-11-12 (retro collection-room redesign — Phase 1: layout/chrome)
+
+**Summary:** Started a retro Japanese collection-room redesign — laid out the Phase 1 CSS chrome/placeholders before any real art assets existed.
 
 **Planned:** Adrian wasn't happy with Shelf Scanner's plain-grid look and had
 ChatGPT generate two mockups of an illustrated Japanese retro collector's-room
@@ -512,6 +544,8 @@ change, not a regression.
   complex remaining piece.
 
 ## 2026-11-12 (retro redesign — Phase 2: real art + physical spine shelves)
+
+**Summary:** Wired in the real generated art and a physical spine-shelf system for Games/Movies/Books & Manga; found two assets had content baked in that couldn't hold a growing collection.
 
 **Planned:** Adrian generated 10 assets with an image AI and supplied them,
 with specific direction: follow the generated images' own structure rather
@@ -600,6 +634,8 @@ all still work; no console errors.
   placeholder — no matching asset was generated for it.
 
 ## 2026-11-12 (retro redesign — pivot: dropped AI art, CSS/SVG shop front)
+
+**Summary:** Dropped the AI-generated art entirely after Adrian said it didn't look right, rebuilding the whole shop-front chrome in pure CSS/SVG instead.
 
 **Planned:** Adrian looked at the Phase 2 build (real AI-generated art + spine
 shelves) and said plainly it didn't look like what he asked for — a big dead
@@ -697,6 +733,8 @@ this particular verification session worth remembering if it recurs.
 
 ## 2026-11-12 (real spine art — crop tool)
 
+**Summary:** Built an in-app crop tool so real scanned box art (not a generated bar) can be used as a shelf spine.
+
 **Planned:** Adrian wants to use real scanned box art for spines instead of
 the generated colored bar, sourced from sites like thecoverproject.net.
 Checked that site first: it's behind a Cloudflare bot challenge, so no
@@ -743,6 +781,8 @@ work on a real-spine tile, then deleted the test item.
   type="range">` — fine for now, not a touch-optimized crop gesture.
 
 ## 2026-11-12 (spine art, continued: hosting, upload, precision fix)
+
+**Summary:** Added in-app image upload to a free host (after Firebase Storage turned out to need paid billing) and switched spine-crop sliders from percent to exact pixels for precision.
 
 **Planned:** Adrian didn't want cover-art images committed into the repo
 after all — asked for "a database" instead. Firebase Storage (the obvious
@@ -813,6 +853,8 @@ mathematically correct width afterward.
 
 ## 2026-11-12 (cover image: an upload-and-crop tool, separate from spine art)
 
+**Summary:** Added a separate upload-and-crop tool for front covers (canvas-based, upload-only) after full-wrap scans were showing the wrong part of the cover.
+
 **Planned:** Adrian pointed out the front cover was showing cut off on the
 left in the item overlay. Root cause: he'd been pasting the same full-wrap
 scan into the plain "Cover image URL" field (the only option available),
@@ -858,6 +900,8 @@ synthetic test file afterward.
   since he put it there.
 
 ## 2026-11-12 (figures case: rotating shelves instead of growing taller)
+
+**Summary:** Made the Figures case paginate into rotating 3D-flip shelves instead of growing taller past 4 rows.
 
 **Planned:** Adrian had populated the Figures case with real figures and
 asked for pagination once a shelf fills past 4 rows — flipping to the next
@@ -906,6 +950,8 @@ disappeared again once the real count dropped back to one shelf.
   have the same "how many rows is too many" problem Figures does.
 
 ## 2026-11-12 (figures cover upload: automatic background removal)
+
+**Summary:** Added automatic flood-fill background removal for Figures photos, cropped tight to the resulting silhouette.
 
 **Planned:** Adrian wants a figure photo with its own background (a product
 shot with a white/plain backdrop, say) to show up on the shelf as just the
@@ -963,6 +1009,8 @@ figure — then deleted the test item.
   hint, rather than silently producing a bad result.
 
 ## 2026-11-12 (figures: pull-off-shelf interaction, ask before removing background, flood-fill leak fix)
+
+**Summary:** Added a "pull figure off the shelf" zoom interaction, hid spine art for Figures, and fixed a real flood-fill bug that ate into metallic figure colors.
 
 **Planned:** three asks from Adrian in one go:
 1. Clicking a figure should feel like pulling it off the shelf to look at
@@ -1045,6 +1093,8 @@ Test item deleted afterward.
 
 ## 2026-11-12 (fix: silent failure on a URL background removal can't reach)
 
+**Summary:** Fixed a silent failure where background removal did nothing (no error message) when a pasted photo URL's host blocks cross-origin canvas reads.
+
 **Reported:** Adrian said background removal "isn't working" for his
 "Fantastic Four Marvel Legends Spider-Man" figure. Also confirmed in this
 same pass, since he asked directly: editing an existing figure goes
@@ -1078,6 +1128,8 @@ same URL through the real form (Yes, remove it) — now shows the
 can't-do-this-one message instead of nothing happening.
 
 ## 2026-11-12 (fix: figures case breaks on fullscreen/split-view resize)
+
+**Summary:** Fixed the Figures case mis-paginating and figures spilling past its edge on window resize, plus a 3D-perspective sizing bug.
 
 **Reported:** Adrian saw the Figures case misbehave when switching between
 fullscreen and a split-screen window on desktop — in fullscreen it
@@ -1128,6 +1180,8 @@ edge at the narrow width, zero at the wide width, and the remaining
 perspective bulge down from ~20px to under 5px.
 
 ## 2026-11-13 (self-directed cleanup pass)
+
+**Summary:** Self-directed cleanup pass: added delete confirmation, surfaced silent sync failures, made figure-hold keyboard-accessible, and removed dead code/unused assets.
 
 **Planned:** Adrian asked what else I thought needed improving. Flagged a
 handful of things from reading back through the code and this log, and he
@@ -1196,6 +1250,8 @@ listener attached — zero errors.
 
 ## 2026-11-13 (comics: a shelf of boxes, browsed top-down)
 
+**Summary:** Rebuilt Comics as multiple top-down long-boxes (one per series) with a hover-to-pull-out interaction, replacing the fanned side-view.
+
 **Planned:** Adrian said Comics "are a little messed up" and described a
 specific redesign:
 1. A top-down view of a long box with the comics packed in, not the old
@@ -1254,6 +1310,8 @@ not just a mouse click). No console errors across the whole flow.
 
 ## 2026-11-13 (comics: match the box's actual 3D perspective to a reference photo)
 
+**Summary:** Fixed the comic box's 3D tilt to apply to the whole box (not just the comics inside it) to match a real reference photo.
+
 **Reported:** Adrian sent a real photo of comic long-boxes (three boxes
 side by side, each a visibly tilted trapezoid shape, comics standing
 packed edge-to-edge inside, the front-most one in each box facing the
@@ -1290,6 +1348,8 @@ issue). Also checked a mobile-width viewport — the box still scrolls
 internally without the whole page gaining horizontal overflow.
 
 ## 2026-11-14 (comics: merged Adrian's own ChatGPT attempt (PR #9), removed my now-dead implementation)
+
+**Summary:** Reviewed and merged Adrian's own ChatGPT-built comic-longbox redesign (PR #9), then removed the now-superseded top-down implementation.
 
 **Context:** Adrian independently had ChatGPT build its own version of the
 comics redesign ("the interactive Comic Vault prototype," PR #9,
@@ -1347,6 +1407,8 @@ errors, comics render and behave identically to right after PR #9 merged.
 
 ## 2026-11-14 (comics: fixed the stack actually blocking itself, reordered issues)
 
+**Summary:** Fixed a real hit-area bug where a pulled-forward comic covered the others' click targets, and reordered the stack so lower issue numbers sit at front.
+
 **Reported:** Adrian said that in the open-box view, "the front and back
 comic block you from looking at the others," and asked for lower issue
 numbers to sit at the front of the stack instead of the back.
@@ -1402,6 +1464,8 @@ two-tap flow (pull forward, then open) — all unchanged in behavior,
 just no longer gets stuck. Zero console errors throughout.
 
 ## 2026-11-16
+
+**Summary:** Fixed two real mobile bugs (an overflowing tab strip with no scroll hint, text wrapping mid-word) found by measuring real DOM rects, not screenshots.
 
 **Planned:** Adrian said the site "still looks unfinished" and wants a
 heavier design pass, in three areas he picked when asked: overall
@@ -1459,6 +1523,8 @@ collection data) is a separate follow-up.
 
 ## 2026-11-16 (2)
 
+**Summary:** Swapped the sidebar's CSS-drawn poster for a generated travel-poster illustration, as a deliberate one-off exception to the no-baked-art rule.
+
 **Asked:** Adrian had ChatGPT generate a full travel-poster illustration
 (sun, Mt. Fuji, a lantern-lit street, cherry blossoms, the same "Your Tiny
 Collection Paradise!" title) and asked to swap it in for the sidebar's
@@ -1493,6 +1559,8 @@ view since `.city-poster` is already `display: none` there (unchanged).
 
 ## 2026-11-16 (3)
 
+**Summary:** Fixed the new poster's crop — its box was sized for the old aspect ratio, not the actual square image.
+
 **Found:** Adrian flagged the new city poster looked "cropped weird." Root
 cause: `.city-poster` was sized at `aspect-ratio: 5/4` (carried over from
 the old fixed-height box), but the actual illustration is a square
@@ -1510,6 +1578,8 @@ the poster box and the image inside it are both exactly 203×203 — full
 image visible, no cropping.
 
 ## 2026-11-16 (4)
+
+**Summary:** Swapped in a new shopkeeper-cat SVG mascot and fixed two positioning bugs the pasted CSS didn't anticipate.
 
 **Asked:** Adrian sent a new shopkeeper-cat illustration (an actual SVG
 file this time, not raster — `shelf_scanner_cat_shopkeeper.svg`, with
@@ -1548,6 +1618,8 @@ the sign. Confirmed `display: none` takes effect at both the 850px and
 
 ## 2026-11-16 (5)
 
+**Summary:** Moved the shopkeeper cat further left and shrank it so it no longer crowded the hanging sign.
+
 **Asked:** move the shopkeeper cat further left and shrink it a bit —
 at wider viewports it was still close enough to "THE COLLECTION ROOM"
 sign to look cramped.
@@ -1562,6 +1634,8 @@ make sure moving it left didn't push it into the masthead title text —
 no overlap there either.
 
 ## 2026-11-16 (6)
+
+**Summary:** Added a Japanese-shop shelves-and-counter backdrop behind the cat, fixing a sizing bug that made it overlap other masthead elements at narrower widths.
 
 **Asked:** Adrian wanted a Japanese-shop-style background behind the
 shopkeeper cat (which until now just floated on the plain masthead
@@ -1609,6 +1683,8 @@ removed.
 
 ## 2026-11-16 (7)
 
+**Summary:** Reverted the shelves/counter backdrop entirely after Adrian said he didn't like it, restoring the standalone cat.
+
 **Decided:** Adrian didn't like the Japanese-shop shelves/counter backdrop
 behind the cat ("i dont like it, remove it") — no specific reason given.
 Reverted the whole thing with `git revert -m 1` on the PR #17 merge
@@ -1620,6 +1696,8 @@ and `assets/shopkeeper-counter.svg`; kept `assets/shopkeeper-cat.svg`.
 masthead backdrop again, matching how it looked right after PR #16.
 
 ## 2026-11-16 (8)
+
+**Summary:** Found `git revert` had also deleted the backdrop round's own log entry, and restored it plus wrote this week's Project World dev log entry.
 
 **Asked:** "add everything we did to the logs and dev logs."
 

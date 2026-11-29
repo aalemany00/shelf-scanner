@@ -79,9 +79,11 @@ instruction — see his memory note on this). Don't commit directly to
 
 - Adrian reviews and decides; I write the code. Explain changes in plain
   language rather than expecting him to read every line.
-- Never ghost-write his course reflections, plans/changes log entries, or
-  "where the AI misread me" notes — those are his words. I can help with
-  wording he's stuck on.
+- Never ghost-write his course reflections or "where the AI misread me"
+  notes — those are his words, though I can help with wording he's stuck
+  on. `LOG.md` entries themselves are fair game for me to write and
+  maintain directly (Adrian's call, Nov 2026) — same as the course's own
+  sanctioned "the log can be agent-maintained" policy.
 - Batch changes rather than many tiny round trips.
 - Keep a running log of what was asked, what changed, and what was abandoned
   in `LOG.md` as we go (course requirement for every artifact).
